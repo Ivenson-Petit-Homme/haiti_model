@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Haiti Moda</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">HAITI<span>MODA</span></a>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 4rem 0;">
+    <h1 style="margin-bottom: 2rem;">Votre Panier</h1>
+    
+    <div id="cartContent">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Taille</th>
+            <th>Prix</th>
+            <th>Quantité</th>
+            <th>Sous-total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cartTableBody">
+          <!-- Injected by JS -->
+        </tbody>
+      </table>
+
+      <div class="cart-summary">
+        <h3 style="margin-bottom: 1.5rem;">Résumé de la commande</h3>
+        <div class="summary-row">
+          <span>Sous-total</span>
+          <span id="cartSubtotal">0 HTG</span>
+        </div>
+        <div class="summary-row">
+          <span>Frais de livraison</span>
+          <span>500 HTG</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="cartTotal">0 HTG</span>
+        </div>
+        <a href="checkout.html" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 1.5rem;">Passer à la caisse</a>
+        <a href="shop.html" class="btn btn-outline" style="width: 100%; text-align: center; margin-top: 1rem;">Continuer vos achats</a>
+      </div>
+    </div>
+
+    <div id="emptyCart" style="display: none; text-align: center; padding: 4rem 0;">
+      <i data-lucide="shopping-bag" style="width: 64px; height: 64px; color: var(--text-muted); margin-bottom: 1.5rem;"></i>
+      <h2>Votre panier est vide</h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Il semblerait que vous n'ayez encore rien ajouté à votre panier.</p>
+      <a href="shop.html" class="btn btn-primary">Commencer vos achats</a>
+    </div>
+  </main>
+
+  <script type="module" src="/src/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

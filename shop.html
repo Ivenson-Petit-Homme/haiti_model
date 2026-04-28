@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Haiti Moda</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">HAITI<span>MODA</span></a>
+      <nav class="nav-menu">
+        <li><a href="index.html" class="nav-link">Accueil</a></li>
+        <li><a href="shop.html" class="nav-link active">Boutique</a></li>
+        <li><a href="shop.html?gender=Femmes" class="nav-link">Femmes</a></li>
+        <li><a href="shop.html?gender=Hommes" class="nav-link">Hommes</a></li>
+      </nav>
+      <div class="nav-icons">
+        <a href="cart.html" class="cart-icon-container">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="shop-layout">
+      <!-- Sidebar Filters -->
+      <aside class="filters-sidebar">
+        <div class="filter-group">
+          <div class="filter-title">Recherche</div>
+          <input type="text" id="searchInput" class="form-control" placeholder="Rechercher...">
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Genre</div>
+          <div class="filter-options" id="genderFilters">
+            <label><input type="checkbox" value="Femmes" class="filter-checkbox" data-type="gender"> Femmes</label>
+            <label><input type="checkbox" value="Hommes" class="filter-checkbox" data-type="gender"> Hommes</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Groupe d'âge</div>
+          <div class="filter-options" id="ageGroupFilters">
+            <label><input type="checkbox" value="Enfants" class="filter-checkbox" data-type="ageGroup"> Enfants</label>
+            <label><input type="checkbox" value="Adultes" class="filter-checkbox" data-type="ageGroup"> Adultes</label>
+            <label><input type="checkbox" value="Seniors" class="filter-checkbox" data-type="ageGroup"> Seniors</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Type de Produit</div>
+          <div class="filter-options" id="typeFilters">
+            <label><input type="checkbox" value="Robes" class="filter-checkbox" data-type="type"> Robes</label>
+            <label><input type="checkbox" value="Chaussures / Baskets" class="filter-checkbox" data-type="type"> Chaussures</label>
+            <label><input type="checkbox" value="Pantalons" class="filter-checkbox" data-type="type"> Pantalons</label>
+            <label><input type="checkbox" value="Chemises" class="filter-checkbox" data-type="type"> Chemises</label>
+            <label><input type="checkbox" value="Sacs" class="filter-checkbox" data-type="type"> Sacs</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Taille</div>
+          <div class="filter-options" id="sizeFilters">
+            <label><input type="checkbox" value="XS" class="filter-checkbox" data-type="size"> XS</label>
+            <label><input type="checkbox" value="S" class="filter-checkbox" data-type="size"> S</label>
+            <label><input type="checkbox" value="M" class="filter-checkbox" data-type="size"> M</label>
+            <label><input type="checkbox" value="L" class="filter-checkbox" data-type="size"> L</label>
+            <label><input type="checkbox" value="XL" class="filter-checkbox" data-type="size"> XL</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-title">Trier par</div>
+          <select id="sortSelect" class="form-control">
+            <option value="featured">Populaire</option>
+            <option value="price-low">Prix: Croissant</option>
+            <option value="price-high">Prix: Décroissant</option>
+            <option value="newest">Plus récent</option>
+          </select>
+        </div>
+
+        <button id="clearFilters" class="btn btn-outline" style="width: 100%;">Effacer les filtres</button>
+      </aside>
+
+      <!-- Products Content -->
+      <section>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <h2 id="shopTitle">Tous les Produits</h2>
+          <span id="productCount" style="color: var(--text-muted);">Affichage de 0 produits</span>
+        </div>
+        <div id="shopProducts" class="products-grid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer same as index -->
+  <footer>
+    <div class="container footer-bottom">
+      &copy; 2026 Haiti Moda. All rights reserved.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

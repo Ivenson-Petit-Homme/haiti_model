@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haiti Moda | Premium Fashion Store</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">HAITI<span>MODA</span></a>
+      
+      <nav class="nav-menu">
+        <li><a href="index.html" class="nav-link active">Accueil</a></li>
+        <li><a href="shop.html" class="nav-link">Boutique</a></li>
+        <li><a href="shop.html?gender=Femmes" class="nav-link">Femmes</a></li>
+        <li><a href="shop.html?gender=Hommes" class="nav-link">Hommes</a></li>
+        <li><a href="shop.html?ageGroup=Enfants" class="nav-link">Enfants</a></li>
+      </nav>
+
+      <div class="nav-icons">
+        <a href="cart.html" class="cart-icon-container">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="admin.html"><i data-lucide="user"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>Élevez Votre Style en Haïti</h1>
+      <p>Découvrez les dernières tendances de la mode premium avec une touche locale.</p>
+      <div style="margin-top: 2rem;">
+        <a href="shop.html" class="btn btn-primary">Explorer la Collection</a>
+        <a href="#featured" class="btn btn-outline" style="margin-left: 1rem; color: white; border-color: white;">Voir les nouveautés</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="container" style="padding-top: 4rem;">
+    <h2 class="section-title">Acheter par Catégorie</h2>
+    <div class="categories-grid">
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800&auto=format&fit=crop" alt="Femmes">
+        <div class="category-overlay">
+          <h3>Femmes</h3>
+        </div>
+        <a href="shop.html?gender=Femmes" class="stretched-link"></a>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?q=80&w=800&auto=format&fit=crop" alt="Hommes">
+        <div class="category-overlay">
+          <h3>Hommes</h3>
+        </div>
+        <a href="shop.html?gender=Hommes" class="stretched-link"></a>
+      </div>
+      <div class="category-card">
+        <img src="https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?q=80&w=800&auto=format&fit=crop" alt="Enfants">
+        <div class="category-overlay">
+          <h3>Enfants</h3>
+        </div>
+        <a href="shop.html?ageGroup=Enfants" class="stretched-link"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section id="featured" class="container" style="padding-top: 4rem;">
+    <h2 class="section-title">Nos Meilleurs Produits</h2>
+    <div id="featuredProducts" class="products-grid">
+      <!-- Injected by JS -->
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="shop.html" class="btn btn-outline">Voir tous les produits</a>
+    </div>
+  </section>
+
+  <!-- Promotional Banner -->
+  <section class="container" style="margin-top: 4rem;">
+    <div style="background: var(--primary-blue); border-radius: var(--radius-lg); padding: 4rem; color: white; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+      <div style="flex: 1; min-width: 300px;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Offre Spéciale</h2>
+        <p style="font-size: 1.2rem; opacity: 0.9;">Obtenez 20% de réduction sur votre première commande. Utilisez le code HAITI20.</p>
+      </div>
+      <a href="shop.html" class="btn" style="background: white; color: var(--primary-blue);">Commencer</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-title">HAITI MODA</h3>
+        <p style="color: #94a3af; margin-bottom: 1.5rem;">Votre destination pour la mode premium en Haïti. Des produits de qualité au prix juste en HTG.</p>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#"><i data-lucide="facebook"></i></a>
+          <a href="#"><i data-lucide="instagram"></i></a>
+          <a href="#"><i data-lucide="twitter"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-title">Liens Rapides</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="shop.html">Boutique</a></li>
+          <li><a href="cart.html">Panier</a></li>
+          <li><a href="admin.html">Tableau de Bord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Politique de Livraison</a></li>
+          <li><a href="#">Retours</a></li>
+          <li><a href="#">Contactez-nous</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-title">Connectez-vous</h4>
+        <p style="color: #94a3af; margin-bottom: 1rem;">Des questions? Commandez directement via WhatsApp:</p>
+        <a href="https://wa.me/50930000000" class="btn btn-whatsapp">
+          <i data-lucide="phone"></i>
+          +509 3000 0000
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 Haiti Moda. All rights reserved.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

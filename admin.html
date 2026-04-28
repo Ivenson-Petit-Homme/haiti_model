@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Haiti Moda</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">HAITI<span>MODA</span> ADMIN</a>
+      <a href="index.html" class="btn btn-outline">Voir Boutique</a>
+    </div>
+  </header>
+
+  <main class="container admin-layout">
+    <aside class="admin-sidebar">
+      <ul class="footer-links">
+        <li><a href="#" class="active" id="btnDashboard"><i data-lucide="layout-dashboard"></i> Tableau de bord</a></li>
+        <li><a href="#" id="btnProducts"><i data-lucide="package"></i> Gestion Produits</a></li>
+        <li><a href="#" id="btnSettings"><i data-lucide="settings"></i> Paramètres</a></li>
+      </ul>
+    </aside>
+
+    <section class="admin-content">
+      <div id="dashboardView">
+        <h2 style="margin-bottom: 2rem;">Aperçu</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p>Total Produits</p>
+            <div id="statTotalProducts" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <p>Total Catégories</p>
+            <div id="statTotalCategories" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <p>Commandes (Simulé)</p>
+            <div class="stat-value">25</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="productsView" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <h2>Inventaire</h2>
+          <button id="addBtn" class="btn btn-primary">Ajouter un produit</button>
+        </div>
+        
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Nom</th>
+              <th>Catégorie</th>
+              <th>Prix</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTable">
+            <!-- Injected by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <h2 id="modalTitle" style="margin-bottom: 1.5rem;">Ajouter</h2>
+      <form id="productForm">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label for="pName">Nom du produit</label>
+          <input type="text" id="pName" class="form-control" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="pCategory">Catégorie</label>
+            <select id="pCategory" class="form-control">
+              <option value="Femmes">Femmes</option>
+              <option value="Hommes">Hommes</option>
+              <option value="Enfants">Enfants</option>
+              <option value="Seniors">Seniors</option>
+              <option value="Accessoires">Accessoires</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pType">Type</label>
+            <select id="pType" class="form-control">
+              <option value="Robes">Robes</option>
+              <option value="Chaussures / Baskets">Chaussures / Baskets</option>
+              <option value="Pantalons">Pantalons</option>
+              <option value="Chemises">Chemises</option>
+              <option value="T-shirts">T-shirts</option>
+              <option value="Jupes">Jupes</option>
+              <option value="Sacs">Sacs</option>
+              <option value="Accessoires">Accessoires</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="pPrice">Prix (HTG)</label>
+            <input type="number" id="pPrice" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="pStock">Stock</label>
+            <input type="number" id="pStock" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pImg">URL de l'image</label>
+          <input type="text" id="pImg" class="form-control" placeholder="https://images.unsplash.com/..." required>
+        </div>
+        <div class="form-group">
+          <label for="pDesc">Brève description</label>
+          <textarea id="pDesc" class="form-control" rows="3" required></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Enregistrer</button>
+          <button type="button" id="closeModal" class="btn btn-outline" style="flex: 1;">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

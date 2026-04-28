@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Haiti Moda</title>
+  <link rel="stylesheet" href="/src/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">HAITI<span>MODA</span></a>
+      <div class="nav-icons">
+        <a href="cart.html" class="cart-icon-container">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem;">
+    <div id="productDetail" class="product-detail-layout">
+      <!-- Injected by JS -->
+      <div class="loading">Chargement des détails du produit...</div>
+    </div>
+
+    <!-- Related Products -->
+    <section style="margin-top: 6rem;">
+      <h2 class="section-title">Vous devriez aussi aimer</h2>
+      <div id="relatedProducts" class="products-grid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-bottom">
+      &copy; 2026 Haiti Moda. Tous droits réservés.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
