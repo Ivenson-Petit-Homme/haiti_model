@@ -11,7 +11,12 @@
   <!-- Header -->
   <header>
     <div class="container nav-container">
-      <a href="index.html" class="logo">HAITI<span>MODA</span></a>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button id="mobileMenuToggle" class="mobile-menu-btn">
+          <i data-lucide="menu"></i>
+        </button>
+        <a href="index.html" class="logo">HAITI<span>MODA</span></a>
+      </div>
       <nav class="nav-menu">
         <li><a href="index.html" class="nav-link">Accueil</a></li>
         <li><a href="shop.html" class="nav-link active">Boutique</a></li>
@@ -26,6 +31,25 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileBackdrop" class="mobile-overlay-backdrop"></div>
+  <div id="mobileMenu" class="mobile-overlay">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <a href="index.html" class="logo">HAITI<span>MODA</span></a>
+      <button id="closeMobileMenu" style="font-size: 1.5rem;"><i data-lucide="x"></i></button>
+    </div>
+    <div class="mobile-menu-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="shop.html" class="nav-link">Boutique</a>
+      <a href="shop.html?gender=Femmes" class="nav-link">Femmes</a>
+      <a href="shop.html?gender=Hommes" class="nav-link">Hommes</a>
+      <a href="shop.html?ageGroup=Enfants" class="nav-link">Enfants</a>
+      <hr style="border: 0; border-top: 1px solid var(--bg-light); margin: 1rem 0;">
+      <a href="cart.html" class="nav-link">Panier</a>
+      <a href="admin.html" class="nav-link">Mon Compte</a>
+    </div>
+  </div>
 
   <main class="container">
     <div class="shop-layout">

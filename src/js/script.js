@@ -21,6 +21,32 @@ const updateCartCount = () => {
   elements.forEach(el => el.textContent = count);
 };
 
+// --- Mobile Menu ---
+const initMobileMenu = () => {
+  const toggle = document.getElementById('mobileMenuToggle');
+  const close = document.getElementById('closeMobileMenu');
+  const menu = document.getElementById('mobileMenu');
+  const backdrop = document.getElementById('mobileBackdrop');
+
+  if (!toggle || !menu || !backdrop) return;
+
+  const toggleMenu = (show) => {
+    menu.classList.toggle('active', show);
+    backdrop.classList.toggle('active', show);
+    document.body.style.overflow = show ? 'hidden' : '';
+  };
+
+  toggle.addEventListener('click', () => toggleMenu(true));
+  close.addEventListener('click', () => toggleMenu(false));
+  backdrop.addEventListener('click', () => toggleMenu(false));
+
+  // Fermer le menu si on clique sur un lien (utile pour SPA, mais ici on change de page)
+  const links = menu.querySelectorAll('.nav-link');
+  links.forEach(link => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+};
+
 // --- Fonctions Utilitaires ---
 const formatCurrency = (amount) => {
   return new Intl.NumberFormat('fr-FR').format(amount) + ' HTG';
@@ -125,7 +151,7 @@ const renderProducts = (containerId, filteredProducts) => {
 
 // PAGE D'ACCUEIL
 const initHomePage = () => {
-  const featured = products.slice(0, 12); // Display top 12 products on home
+  const featured = products.slice(0, 16); // Display up to 16 products on home
   renderProducts('featuredProducts', featured);
 };
 
@@ -589,6 +615,7 @@ const initAdminPage = () => {
 // Initialisation
 document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
+  initMobileMenu();
   
   const path = window.location.pathname;
   if (path.includes('index.html') || path === '/' || path.endsWith('/')) initHomePage();
